@@ -1,22 +1,18 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useState } from "react";
 import countries from "./countries.json";
 
 const App = () => {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
   const [isOpen, setIsOpen] = useState(false);
-  const inputRef = useRef(null);
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  const matches = useMemo(() => {
-    if (!normalizedQuery) return [];
-    return countries
-      .filter((c) =>
+  const matches = !normalizedQuery
+    ? []
+    : countries.filter((c) =>
         c?.name?.common?.toLowerCase().includes(normalizedQuery)
-      )
-      .slice(0, 10);
-  }, [normalizedQuery]);
+      );
 
   const handleSelect = (country) => {
     setQuery(country.name.official);
@@ -69,7 +65,7 @@ const App = () => {
           style={{
             position: "absolute",
             width: "100%",
-            border: "1px solid",
+            border: "1px solid",      
           }}
         >
           {matches.map((country, index) => {
@@ -86,7 +82,7 @@ const App = () => {
                   background: isActive ? "yellow" : "transparent",
                 }}
               >
-                {country.name.official} 
+                {country.name.official}
               </li>
             );
           })}
