@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import countries from "./countries.json";
 
 const App = () => {
@@ -12,16 +12,14 @@ const App = () => {
   const matches = useMemo(() => {
     if (!normalizedQuery) return [];
     return countries
-      .filter(
-        (c) =>
-          c?.name?.common?.toLowerCase().includes(normalizedQuery) ||
-          c?.name?.official?.toLowerCase().includes(normalizedQuery),
+      .filter((c) =>
+        c?.name?.common?.toLowerCase().includes(normalizedQuery)
       )
       .slice(0, 10);
   }, [normalizedQuery]);
 
   const handleSelect = (country) => {
-    setQuery(country.name.common);
+    setQuery(country.name.official);
     setIsOpen(false);
     setActiveIndex(-1);
   };
@@ -46,19 +44,6 @@ const App = () => {
     }
   };
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const onClickOutside = (event) => {
-      if (!inputRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, [isOpen]);
-
   return (
     <div style={{ maxWidth: 420, margin: "2rem auto", position: "relative" }}>
       <label style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>
@@ -66,13 +51,11 @@ const App = () => {
       </label>
       <input
         id="country-search"
-        ref={inputRef}
         value={query}
         onChange={handleChange}
         onFocus={() => setIsOpen(true)}
         onKeyDown={handleKeyDown}
         placeholder="Search for a country..."
-        autoComplete="off"
         style={{
           width: "100%",
           padding: "10px 12px",
@@ -83,12 +66,10 @@ const App = () => {
 
       {isOpen && matches.length > 0 && (
         <ul
-          role="listbox"
-          aria-label="Country suggestions"
           style={{
             position: "absolute",
             width: "100%",
-            border: "1px solid ",
+            border: "1px solid",
           }}
         >
           {matches.map((country, index) => {
@@ -96,19 +77,16 @@ const App = () => {
             return (
               <li
                 key={country.cca3 || country.name.common}
-                role="option"
-                aria-selected={isActive}
                 onMouseDown={(event) => {
                   event.preventDefault();
                   handleSelect(country);
                 }}
-                onMouseEnter={() => setActiveIndex(index)}
                 style={{
                   padding: "10px 12px",
                   background: isActive ? "yellow" : "transparent",
                 }}
               >
-                {country.name.common}
+                {country.name.official} 
               </li>
             );
           })}
